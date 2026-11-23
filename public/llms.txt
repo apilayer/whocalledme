@@ -1,0 +1,32 @@
+# Who Called Me - free phone number lookup
+
+> A free tool from APILayer that looks up any phone number: which country it's from,
+> the carrier it was allocated to, its line type (mobile, landline, toll-free,
+> special services / premium rate, satellite), and whether it is a valid number.
+> It explains whether the number is safe to call back. Powered by the numverify API.
+
+## What it answers
+
+- **Who called me from this number?** The country, region (when recorded), carrier and
+  line type. Not the owner's name: numbering-plan data has no personal names.
+- **Is it safe to call back?** Premium-rate (special services) and satellite numbers are
+  expensive to call and are used in one-ring missed-call scams. Invalid numbers usually
+  mean the caller ID was spoofed.
+- **Which country is this code from?** One page per country calling code (232 countries
+  and territories), with example numbers and dialling instructions.
+
+## Limits
+
+- It cannot tell whether a number is in service today (that needs an HLR lookup).
+- The carrier is the one the number range was allocated to; ported numbers may differ.
+- No spam reports or caller names.
+
+## Pages
+
+- Number lookup: /
+- Country calling codes: /country-code
+- One page per code, e.g. /country-code/nigeria
+
+## Data source
+
+numverify (https://numverify.com), an APILayer product. Free tier available.

@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-open-sans);
+  --font-mono: var(--font-source-code);
+
+  /* Shared APILayer devtool system, with numverify's green as the accent since
+     numverify is the API this tool runs on. The accent is a darker shade of
+     #3da07b so text on white passes contrast. */
+  --color-bg: #fafafa;
+  --color-bg-elev: #ffffff;
+  --color-bg-elev-2: #f4f4f5;
+  --color-fg: #18181b;
+  --color-fg-muted: #52525b;
+  --color-fg-dim: #71717a;
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+  --color-accent: #23795a;
+  --color-accent-dim: #1b5f46;
+  --color-accent-bright: #3da07b;
+  --color-ok: #17865c;
+  --color-info: #2056d4;
+  --color-warn: #b26a00;
+  --color-danger: #d92d4b;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --glow-a: #3da07b12;
+  --glow-b: #0052cc0a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+  background-image:
+    radial-gradient(circle at 0% 0%, var(--glow-a), transparent 55%),
+    radial-gradient(circle at 100% 0%, var(--glow-b), transparent 45%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.label {
+  letter-spacing: 0.055em;
+  font-feature-settings: "tnum" 1;
+}
+
+.code {
+  font-family: var(--font-source-code), ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0;
+}
+
+.prose-tool p {
+  line-height: 1.75;
+  color: var(--color-fg-muted);
 }
