@@ -4,9 +4,9 @@ import { allCountries, flagUrl } from "@/lib/countries";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Country Calling Codes: Which Country Is Calling Me?",
+  title: "Country Calling Codes: Which Country Is Calling?",
   description:
-    "All 232 international country calling codes, from +1 to +998. Find which country a phone number is from, how to call it, and whether a call from that code is safe to call back.",
+    "All 232 international calling codes, from +1 to +998. Find which country a number is from, how to call it, and whether it's safe to call back.",
   alternates: { canonical: absoluteUrl("/country-code") },
 };
 

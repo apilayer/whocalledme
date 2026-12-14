@@ -15,7 +15,7 @@ export const SITE = {
   title: "Who Called Me? Free Phone Number Lookup",
   tagline: "Is this number safe to call back?",
   description:
-    "Look up any phone number for free: see which country and carrier it belongs to, whether it's a mobile, landline, toll-free, premium-rate or satellite number, and whether it's safe to call back. Powered by the numverify API.",
+    "Look up any phone number free: country, carrier, line type (mobile, landline, toll-free or premium) and whether it's safe to call back. Powered by numverify.",
   locale: "en_US",
 } as const;
 

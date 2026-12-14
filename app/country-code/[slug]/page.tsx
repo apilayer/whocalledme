@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: PageProps<"/country-code/[slu
   return c.areaCodes.length
     ? {
         title: `${area} Area Code (${c.name}): Who's Calling?`,
-        description: `${area} is the area code for ${c.name}, dialled as ${c.displayCode}. It looks like a US or Canadian number, but calling it back is an international call. Check whether a call from ${area} is safe to return.`,
+        description: `${area} is the area code for ${c.name} (${c.displayCode}). It looks like a US number, but calling back is an international call. Check if it's safe.`,
         alternates: { canonical: absoluteUrl(`/country-code/${c.slug}`) },
       }
     : {
     title: `${c.dialCode} Country Code (${c.name}): Who's Calling?`,
-    description: `${c.dialCode} is the country calling code for ${c.name}. See what ${c.name} phone numbers look like, how to call ${c.name}, and how to check whether a call from ${c.dialCode} is safe to call back.`,
+    description: `${c.dialCode} is the country code for ${c.name}. See what its phone numbers look like, how to call them, and whether a ${c.dialCode} call is safe to return.`,
     alternates: { canonical: absoluteUrl(`/country-code/${c.slug}`) },
   };
 }
