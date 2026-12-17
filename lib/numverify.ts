@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { loggedFetch } from "./logger";
 
 /**
  * Server-only numverify client. The key travels in the query string, so it must never
@@ -59,7 +60,7 @@ async function call(digits: string): Promise<NumverifyResult> {
   const key = process.env.NUMVERIFY_API_KEY;
   if (!key) throw new NumverifyError(0, "missing_key", "NUMVERIFY_API_KEY is not set on the server.");
   const url = `${API}/validate?access_key=${encodeURIComponent(key)}&number=${digits}`;
-  const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(8000) });
+  const res = await loggedFetch("upstream:numverify-validate", url, { cache: "no-store", signal: AbortSignal.timeout(8000) });
   const data = await res.json();
   if (data?.error) throw new NumverifyError(data.error.code, data.error.type, data.error.info ?? data.error.type);
   return data as NumverifyResult;
